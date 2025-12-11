@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Felipe Araújo | Portfólio</title>
+</head>
+
+<body>
+    <div class="blour"></div>
+
+    <!-- Navegação -->
+    <nav class="navegacao">
+        <ul class="menu">
+            <li><a href="#inicio" class="menu-link">Início</a></li>
+            <li><a href="#sobre" class="menu-link">Sobre Mim</a></li>
+            <li><a href="#projetos" class="menu-link">Projetos</a></li>
+            <li><a href="#contato" class="menu-link">Contato</a></li>
+        </ul>
+    </nav>
+
+    <!-- Cabeçalho -->
+    <main id="inicio" class="cabecalho">
+        <img src="./img/Felipe.jpg.jpeg" alt="Foto de Felipe Araújo" class="foto">
+        <h1>Felipe Araújo</h1>
+        <p class="cabecalho-sub-titulo">Desenvolvedor Iniciante Front-End</p>
+    </main>
+
+    <!-- Sobre -->
+    <section id="sobre" class="sobre">
+        <h2 class="sobre-titulo">Sobre Mim</h2>
+
+        <div class="sobre-caixa">
+            <p class="sobre-paragrafo">
+                Olá, meu nome é Felipe, tenho 15 anos e sou um programador iniciante apaixonado por tecnologia e
+                desenvolvimento de software. Estou dando meus primeiros passos na área e busco constantemente aprender
+                novas linguagens, conceitos e boas práticas de programação.
+            </p>
+
+            <p class="sobre-paragrafo">
+                Apesar de ainda estar no início da jornada, acredito que evolução acontece com curiosidade,
+                consistência e disposição para enfrentar desafios. Meu objetivo é desenvolver habilidades que me
+                permitam criar soluções úteis e criativas enquanto construo uma base sólida para o futuro.
+            </p>
+
+            <p class="sobre-paragrafo">
+                Estou animado com as possibilidades que a programação oferece e ansioso para ver onde essa jornada me
+                levará!
+            </p>
+        </div>
+    </section>
+
+    <!-- Projetos -->
+    <section id="projetos" class="projetos">
+        <h2 class="projetos-titulo">Meus Projetos</h2>
+
+        <div class="projeto-caixa">
+
+            <div class="projeto-card">
+                <img src="./img/projeto1.png" alt="Projeto 1" class="projetos-imagem">
+                <h3 class="info-projetos">Título</h3>
+                <p class="paragrafo-projetos">Descrição curta do projeto.</p>
+            </div>
+
+            <div class="projeto-card">
+                <img src="./img/projeto2.png" alt="Projeto 2" class="projetos-imagem">
+                <h3 class="info-projetos">Título</h3>
+                <p class="paragrafo-projetos">Descrição curta do projeto.</p>
+            </div>
+
+            <div class="projeto-card">
+                <img src="./img/projeto3.png" alt="Projeto 3" class="projetos-imagem">
+                <h3 class="info-projetos">Título</h3>
+                <p class="paragrafo-projetos">Descrição curta do projeto.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="contatos">
+        <h2 class="contatos-titulo">Entre em Contato</h2>
+
+        <form class="formulario-contato" id="formulario" onsubmit="enviarWhats(event)">
+            <div class="grupo-form">
+                <input type="text" placeholder="Nome" class="campo-form" id="nome" >
+            </div>
+
+            <div class="grupo-form">
+                <input type="email" placeholder="Email" class="campo-form" id="email">
+            </div>
+
+            <div class="grupo-form">
+                <textarea class="text-form" placeholder="Digite sua Mensagem" id="mensagem"></textarea id="mensagem">
+            </div>
+
+            <!-- ÚNICO BOTÃO -->
+            <button type="submit" class="botao-form">Enviar WhatsApp</button>
+        </form>
+    </section>
+    <script>
+        function enviarWhats(event) {
+            event.preventDefault();
+            
+            const nome = document.getElementById("nome");
+    const email = document.getElementById("email");
+    const mensagem = document.getElementById("mensagem");
+    const telefone = "5561991302932"
+
+    const texto = `Olá, me chamo ${nome.value}, meu email é ${email.value}, ${mensagem.value}`
+    const msgFormatada = encodeURIComponent(texto);
+
+    const url = `https://whatsa.me/556191302932/?t=Ol%C3%A1!%20%20Vi%20o%20seu%20Portf%C3%B3lio,%20poderia%20falar%20agora?%20${msgFormatada}`
+    window.open(url, '_blank');  
+        }
+    </script>
+</body>
+</html>
